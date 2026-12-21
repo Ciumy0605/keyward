@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.publishsettings
+
+# Local dev DB
+*.db
+*.sqlite3
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# tsc incremental cache: regenerated on every build, was tracked by mistake
+*.tsbuildinfo
+
+# AppScan: archivio di scansione, contiene il sorgente impacchettato
+*.irx
+
+# On-prem deploy: certificati, backup e .env restano sul server
+deploy/onprem/certs/
+deploy/onprem/backups/

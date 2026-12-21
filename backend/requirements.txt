@@ -1,0 +1,22 @@
+# Dipendenze DIRETTE, con vincoli larghi. Non è questo il file che viene
+# installato: il deploy e la CI usano requirements.lock.txt, che pinna ogni
+# pacchetto (transitivi inclusi) a una versione esatta con il suo hash.
+#
+# Dopo ogni modifica qui, rigenerare il lock:
+#
+#   cd backend
+#   uv pip compile requirements.txt --universal --python-version 3.12 \
+#       --generate-hashes -o requirements.lock.txt
+#
+# La versione di Python deve restare allineata a quella del workflow di deploy
+# e dell'App Service.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0,<3
+pyodbc>=5.1
+pydantic[email]>=2.7,<3
+pydantic-settings>=2.3
+argon2-cffi>=23.1
+pyotp>=2.9
+slowapi>=0.1.9
+azure-storage-blob>=12.20

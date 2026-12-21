@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>KeyWard</title>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong class="wordmark">keyward</strong>
+      <svg class="key-glyph" viewBox="0 0 26 24" fill="none" aria-hidden="true">
+        <circle cx="7" cy="12" r="4.6" stroke="currentColor" stroke-width="2.6"/>
+        <path d="M11.6 12h12.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18.4 12v3.8M22.6 12v2.9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="header-actions">
+      <span id="hdr-email" class="hdr-email" hidden></span>
+      <a id="open-web" href="#" title="Apri il sito KeyWard in una nuova scheda" hidden>Apri KeyWard</a>
+      <button id="btn-lock" title="Blocca" aria-label="Blocca" hidden>🔒</button>
+    </div>
+  </header>
+
+  <!-- Replaced as soon as the service worker answers (at most the request
+       timeout): never a blank popup. -->
+  <main id="view"><div class="pane"><p class="muted">Connessione a KeyWard…</p></div></main>
+
+  <template id="tpl-server">
+    <form class="pane" id="server-form" novalidate>
+      <p class="muted">Indirizzo del sito KeyWard che usi nel browser, per esempio <code>https://keyward.example.org</code>.</p>
+      <label for="server-url">Server</label>
+      <input id="server-url" type="url" placeholder="https://" autocomplete="url" />
+      <p id="server-error" class="error" hidden></p>
+      <button id="do-server" type="submit" class="primary">Collega</button>
+    </form>
+  </template>
+
+  <template id="tpl-login">
+    <form class="pane" id="login-form" novalidate>
+      <div id="notice" class="warn" hidden></div>
+      <p class="muted">Accedi con l'email e la password che usi sul sito KeyWard.</p>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" />
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" />
+      <p id="login-error" class="error" hidden></p>
+      <button id="do-login" type="submit" class="primary">Accedi e sblocca</button>
+      <button id="change-server" type="button" class="link">Cambia server</button>
+    </form>
+  </template>
+
+  <template id="tpl-unlock">
+    <div class="pane">
+      <div id="notice" class="warn" hidden></div>
+      <p class="muted">Sessione attiva (<span id="session-email"></span>).<br/>Inserisci la password per decifrare il vault.</p>
+      <label for="unlock-password">Password</label>
+      <input id="unlock-password" type="password" autocomplete="current-password" />
+      <p id="unlock-error" class="error" hidden></p>
+      <button id="do-unlock" class="primary">Sblocca</button>
+    </div>
+  </template>
+
+  <template id="tpl-list">
+    <div class="pane list-pane">
+      <div id="blocked-notice" class="warn" hidden></div>
+      <input id="search" type="search" placeholder="Cerca credenziali..." />
+      <p class="muted" id="domain-label"></p>
+      <ul id="cred-list"></ul>
+    </div>
+  </template>
+
+  <template id="tpl-detail">
+    <div class="pane">
+      <button id="back" class="link">← Indietro</button>
+      <h2 id="d-title"></h2>
+      <label>Username</label>
+      <div class="row">
+        <input id="d-username" readonly />
+        <button class="copy" data-field="username" aria-label="Copia username">⧉</button>
+      </div>
+      <label>Password</label>
+      <div class="row">
+        <input id="d-password" type="password" readonly />
+        <button id="d-toggle" aria-label="Mostra/nascondi">👁</button>
+        <button class="copy" data-field="password" aria-label="Copia password">⧉</button>
+      </div>
+      <label>URL</label>
+      <div class="row">
+        <input id="d-url" readonly />
+      </div>
+      <!-- Shown only for a real rdp:// URL; the two fill buttons are hidden in
+           that case, since there is no web form to fill. -->
+      <button id="d-rdp" class="primary" hidden>Apri sessione remota</button>
+      <button id="d-rdp-file" class="secondary" hidden>Scarica file .rdp</button>
+      <p id="d-rdp-hint" class="muted" hidden></p>
+      <button id="d-fill-here" class="primary">Compila in questa pagina</button>
+      <button id="d-fill" class="secondary">Vai al sito e compila</button>
+      <p id="d-copy-hint" class="muted" hidden>Password copiata: gli appunti si svuotano tra 30 secondi.</p>
+    </div>
+  </template>
+
+  <!-- Asked when the open page is not the credential's site. Drawn here instead
+       of window.confirm(), which extension popups do not handle reliably. -->
+  <template id="tpl-confirm">
+    <div class="pane">
+      <div class="warn">
+        <p>Questa pagina è <strong id="f-page"></strong>, ma la credenziale è per <strong id="f-cred"></strong>.</p>
+        <p>Compilare comunque username e password in questa pagina?</p>
+      </div>
+      <div class="actions">
+        <button id="f-no" class="secondary">Annulla</button>
+        <button id="f-yes" class="danger">Compila comunque</button>
+      </div>
+    </div>
+  </template>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-accent-600 text-white hover:bg-accent-700 active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800;
+  }
+  .input {
+    @apply block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder-slate-400 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+  }
+  .skeleton {
+    @apply animate-pulse rounded bg-slate-200 dark:bg-slate-800;
+  }
+}
+
+/* Motion: lightweight, GPU-friendly entrance animations. The reduced-motion
+   media query above zeroes out durations, so these are automatically disabled. */
+@keyframes vault-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes vault-scale-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes vault-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes vault-menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes vault-toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-fade { animation: vault-fade-in 0.15s ease-out; }
+.anim-menu { animation: vault-menu-in 0.13s ease-out; transform-origin: top; }
+.anim-toast { animation: vault-toast-in 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+/* Modal: full-screen sheet slides up on mobile, centered card scales in on desktop. */
+.anim-modal { animation: vault-sheet-up 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (min-width: 640px) {
+  .anim-modal { animation: vault-scale-in 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+}
+
+/* Slim scrollbar for in-card scroll areas so the native bar doesn't dominate
+   narrow lists. Firefox uses scrollbar-width; WebKit/Chromium the ::-webkit
+   pseudo-elements. Track stays transparent, thumb picks up the theme. */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgb(148 163 184 / 0.5);
+  border-radius: 9999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(148 163 184 / 0.8);
+}
+
+/* Save/Cancel row of a long dialog form: pinned to the bottom of the Modal's
+   scrolling body (its p-4 is cancelled out) so it is always reachable. */
+.dialog-actions {
+  @apply sticky -bottom-4 -mx-4 -mb-4 flex justify-end gap-2 border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900;
+}
+
+/* Markdown preview */
+/* Long unbroken text (tokens, hashes) wraps instead of overflowing the box. */
+.markdown-body { overflow-wrap: anywhere; }
+.markdown-body h1 { @apply mb-2 mt-4 text-2xl font-bold; }
+.markdown-body h2 { @apply mb-2 mt-4 text-xl font-bold; }
+.markdown-body h3 { @apply mb-1 mt-3 text-lg font-semibold; }
+.markdown-body h4 { @apply mb-1 mt-3 text-base font-semibold; }
+.markdown-body p { @apply my-2 leading-relaxed; }
+.markdown-body ul { @apply my-2 list-disc pl-6; }
+.markdown-body ol { @apply my-2 list-decimal pl-6; }
+.markdown-body li { @apply my-0.5; }
+.markdown-body code { @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm dark:bg-slate-800; }
+.markdown-body pre { @apply my-3 overflow-x-auto rounded-lg bg-slate-100 p-3 dark:bg-slate-800; }
+.markdown-body pre code { @apply bg-transparent p-0; }
+.markdown-body blockquote { @apply my-2 border-l-4 border-slate-300 pl-3 italic text-slate-600 dark:border-slate-600 dark:text-slate-400; }
+.markdown-body a { @apply text-accent-600 underline; }
+.markdown-body hr { @apply my-4 border-slate-200 dark:border-slate-700; }

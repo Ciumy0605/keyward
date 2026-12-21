@@ -1,0 +1,304 @@
+:root {
+  color-scheme: light dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  /* Fixed: the action popup sizes itself to this. A relative max-width (100vw)
+     makes it collapse to ~170 px, because the popup's viewport starts tiny. */
+  width: 340px;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  background: #f8fafc;
+  color: #0f172a;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0f172a;
+    color: #f1f5f9;
+  }
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #0d1b2e;
+  color: #fff;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.brand .wordmark {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
+.brand .key-glyph {
+  width: 15px;
+  height: 14px;
+  color: #059669;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.hdr-email {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: #94a3b8;
+}
+.header-actions a {
+  flex: none;
+  color: #cbd5e1;
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header-actions a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.header-actions button {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+.header-actions button:hover {
+  color: #fff;
+}
+
+.pane {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+label {
+  font-weight: 600;
+  font-size: 12px;
+  color: #64748b;
+}
+input {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #fff;
+  color: inherit;
+}
+@media (prefers-color-scheme: dark) {
+  input {
+    background: #1e293b;
+    border-color: #334155;
+  }
+}
+button.primary {
+  min-height: 38px;
+  border: none;
+  border-radius: 8px;
+  background: #059669;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary:hover {
+  background: #047857;
+}
+button.secondary {
+  min-height: 38px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.secondary:hover {
+  background: #e2e8f0;
+}
+@media (prefers-color-scheme: dark) {
+  button.secondary {
+    border-color: #334155;
+  }
+  button.secondary:hover {
+    background: #1e293b;
+  }
+}
+button.link {
+  background: none;
+  border: none;
+  color: #059669;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+.list-header {
+  padding: 8px 10px 3px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+#cred-list li button.suggested {
+  background: #ecfdf5;
+}
+#cred-list li button.suggested:hover {
+  background: #d1fae5;
+}
+@media (prefers-color-scheme: dark) {
+  #cred-list li button.suggested {
+    background: #0b3b2e;
+  }
+  #cred-list li button.suggested:hover {
+    background: #0f4c3a;
+  }
+}
+.muted {
+  color: #94a3b8;
+  margin: 0;
+}
+.error {
+  color: #dc2626;
+  margin: 0;
+}
+
+.list-pane {
+  max-height: 420px;
+}
+#cred-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  max-height: 330px;
+}
+#cred-list li button {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+#cred-list li button:hover {
+  background: #e2e8f0;
+}
+@media (prefers-color-scheme: dark) {
+  #cred-list li button:hover {
+    background: #1e293b;
+  }
+}
+#cred-list strong {
+  font-size: 13px;
+}
+#cred-list span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+/* Long titles, usernames and URLs end in "…" instead of being cut mid-word. */
+#cred-list strong,
+#cred-list span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row {
+  display: flex;
+  gap: 6px;
+}
+/* The field shrinks, the buttons do not: copy stays on screen with any value. */
+.row input {
+  flex: 1;
+  min-width: 0;
+}
+.row button {
+  flex: none;
+  min-width: 34px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+h2 {
+  margin: 4px 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Confirm window (confirm.html) is a real window, not the 340px popup. */
+body.window {
+  width: auto;
+}
+.warn {
+  padding: 10px 12px;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #78350f;
+  line-height: 1.45;
+}
+.warn p {
+  margin: 0 0 6px;
+}
+.warn p:last-child {
+  margin-bottom: 0;
+}
+.warn strong {
+  word-break: break-all;
+}
+@media (prefers-color-scheme: dark) {
+  .warn {
+    background: #3b2a06;
+    border-color: #b45309;
+    color: #fde68a;
+  }
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.actions button {
+  flex: 1;
+}
+button.danger {
+  min-height: 38px;
+  border: none;
+  border-radius: 8px;
+  background: #b45309;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.danger:hover {
+  background: #92400e;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

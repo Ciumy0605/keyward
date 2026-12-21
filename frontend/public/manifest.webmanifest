@@ -1,0 +1,12 @@
+{
+  "name": "KeyWard",
+  "short_name": "KeyWard",
+  "description": "Credenziali, note e documenti del team, cifrati end-to-end",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1b2e",
+  "theme_color": "#0d1b2e",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

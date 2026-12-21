@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "KeyWard",
+  "version": "2.0.0",
+  "description": "Autofill delle credenziali da KeyWard, la cassaforte condivisa del team. Zero-knowledge: la decifratura avviene solo nel browser.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "alarms",
+    "clipboardWrite",
+    "clipboardRead",
+    "scripting",
+    "tabs",
+    "idle",
+    "offscreen",
+    "webNavigation"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'self'"
+  }
+}

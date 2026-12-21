@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>KeyWard — conferma compilazione</title>
+</head>
+<!-- Opened by the service worker when the in-page menu picks a credential of
+     another site. An extension window, not part of the page: the page can
+     neither draw nor click it. -->
+<body class="window">
+  <header>
+    <div class="brand">
+      <strong class="wordmark">keyward</strong>
+      <svg class="key-glyph" viewBox="0 0 26 24" fill="none" aria-hidden="true">
+        <circle cx="7" cy="12" r="4.6" stroke="currentColor" stroke-width="2.6"/>
+        <path d="M11.6 12h12.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18.4 12v3.8M22.6 12v2.9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </header>
+  <main class="pane">
+    <div id="ask" hidden>
+      <div class="warn">
+        <p>La pagina è <strong id="c-page"></strong>, ma la credenziale <strong id="c-title"></strong> è per <strong id="c-cred"></strong>.</p>
+        <p id="c-user" class="muted"></p>
+        <p>Compilare comunque username e password in quella pagina?</p>
+      </div>
+      <div class="actions">
+        <button id="c-no" class="secondary">Annulla</button>
+        <button id="c-yes" class="danger">Compila comunque</button>
+      </div>
+      <p id="c-timer" class="muted"></p>
+    </div>
+    <p id="c-gone" class="muted" hidden>Richiesta scaduta o già gestita. Puoi chiudere questa finestra.</p>
+    <p id="c-error" class="error" hidden></p>
+  </main>
+  <script type="module" src="confirm.js"></script>
+</body>
+</html>

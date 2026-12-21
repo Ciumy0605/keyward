@@ -1,0 +1,15 @@
+# One line ending in the repository and in every checkout: LF. Without this,
+# core.autocrlf on Windows checkouts turned files into CRLF while edits made
+# with other tools wrote LF, and the extension zip shipped with both mixed.
+* text=auto eol=lf
+
+# cmd.exe needs CRLF to parse labels and GOTO reliably; PowerShell scripts are
+# kept the same way for Windows editors.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+*.png binary
+*.ico binary
+*.jpg binary
+*.zip binary

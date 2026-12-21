@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>KeyWard</title>
+</head>
+<!-- Created by the service worker for one job: empty the clipboard if it still
+     holds the password copied from the vault. A service worker has no
+     clipboard of its own. -->
+<body>
+  <textarea id="clip"></textarea>
+  <script type="module" src="offscreen.js"></script>
+</body>
+</html>

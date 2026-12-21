@@ -1,0 +1,38 @@
+{
+  "name": "keyward-frontend",
+  "private": true,
+  "license": "Unlicense",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "comment_overrides": "kdbxweb dipende da @xmldom/xmldom <=0.8.12, che ha cinque advisory aperte. Il bundle non lo esegue (vedi src/stubs/xmldom-unused.ts) ma il pacchetto resta nell'albero delle dipendenze e nella supply chain: qui è forzato alla serie corretta.",
+  "overrides": {
+    "@xmldom/xmldom": "^0.9.12"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "hash-wasm": "^4.12.0",
+    "kdbxweb": "^2.1.1",
+    "lucide-react": "^0.462.0",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.5"
+  }
+}
