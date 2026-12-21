@@ -32,7 +32,7 @@ Thumbs.db
 # tsc incremental cache: regenerated on every build, was tracked by mistake
 *.tsbuildinfo
 
-# AppScan: archivio di scansione, contiene il sorgente impacchettato
+# Archivi di scansioni di sicurezza: contengono il sorgente impacchettato
 *.irx
 
 # On-prem deploy: certificati, backup e .env restano sul server

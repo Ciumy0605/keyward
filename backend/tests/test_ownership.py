@@ -230,44 +230,44 @@ def test_new_item_in_a_group_owned_folder_belongs_to_the_group(superadmin, outbo
 
 
 def test_remove_several_members_rotates_the_key_once(superadmin, outbox):
-    enzo = invite_and_activate(superadmin, outbox, "batch-e@vault.example.com")
-    febe = invite_and_activate(superadmin, outbox, "batch-f@vault.example.com")
-    gino = invite_and_activate(superadmin, outbox, "batch-g@vault.example.com")
+    heidi = invite_and_activate(superadmin, outbox, "batch-e@vault.example.com")
+    judy = invite_and_activate(superadmin, outbox, "batch-f@vault.example.com")
+    ivan = invite_and_activate(superadmin, outbox, "batch-g@vault.example.com")
 
     group = superadmin.create_group("Team Batch")
-    for m in (enzo, febe, gino):
+    for m in (heidi, judy, ivan):
         superadmin.add_group_member(group["id"], m)
     item = superadmin.create_item("credential", {"title": "Del team", "password": "pw"})
     superadmin.share_with_group(item, group["id"], "read")
-    assert enzo.find_item(item["id"]) is not None
+    assert heidi.find_item(item["id"]) is not None
 
     before = next(g for g in superadmin.get("/api/groups").json() if g["id"] == group["id"])
-    superadmin.remove_group_members_with_rotation(group["id"], [enzo.user["id"], febe.user["id"]])
+    superadmin.remove_group_members_with_rotation(group["id"], [heidi.user["id"], judy.user["id"]])
     after = next(g for g in superadmin.get("/api/groups").json() if g["id"] == group["id"])
 
     # One rotation for both, not one each.
     assert after["key_version"] == before["key_version"] + 1
     assert {m["user_id"] for m in after["members"]} == {
         superadmin.user["id"],
-        gino.user["id"],
+        ivan.user["id"],
     }
-    for gone in (enzo, febe):
+    for gone in (heidi, judy):
         gone.item_key_cache.clear()
         gone.group_private_cache.clear()
         assert gone.find_item(item["id"]) is None
     # Whoever stays keeps reading through the new key.
-    gino.item_key_cache.clear()
-    gino.group_private_cache.clear()
-    assert gino.decrypt_meta(gino.find_item(item["id"]))["title"] == "Del team"
+    ivan.item_key_cache.clear()
+    ivan.group_private_cache.clear()
+    assert ivan.decrypt_meta(ivan.find_item(item["id"]))["title"] == "Del team"
 
 
 def test_batch_removal_refuses_the_group_owner(superadmin, outbox):
-    enzo = invite_and_activate(superadmin, outbox, "batch-own@vault.example.com")
+    heidi = invite_and_activate(superadmin, outbox, "batch-own@vault.example.com")
     group = superadmin.create_group("Team Batch Owner")
-    superadmin.add_group_member(group["id"], enzo)
+    superadmin.add_group_member(group["id"], heidi)
     resp = superadmin.post(
         f"/api/groups/{group['id']}/members/remove-batch",
-        {"user_ids": [superadmin.user["id"], enzo.user["id"]]},
+        {"user_ids": [superadmin.user["id"], heidi.user["id"]]},
     )
     assert resp.status_code == 400, resp.text
 

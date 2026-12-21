@@ -251,8 +251,8 @@ def delete_user(
     _guard_superadmin(target, "eliminato")
     if target.id == admin.id:
         raise HTTPException(status_code=400, detail="Non puoi eliminare il tuo stesso account.")
-    # No email code: the owner chose a plain confirmation in the UI for this
-    # one (2026-11-02). Reset and disable still need one.
+    # No email code: deletion asks for a plain confirmation in the UI.
+    # Reset and disable still need one.
 
     # Personally owned items fall back to the acting admin (who has crypto access
     # to everything via admin auto-share), so nothing becomes orphaned. To pick a

@@ -143,18 +143,18 @@ def test_replacing_the_recovery_code_needs_the_emailed_code(superadmin, outbox):
 
 
 def test_promoting_to_admin_needs_a_code_for_that_user(superadmin, outbox):
-    luca = invite_and_activate(superadmin, outbox, "luca@vault.example.com")
-    sara = invite_and_activate(superadmin, outbox, "sara@vault.example.com")
-    r = superadmin.patch(f"/api/users/{luca.user['id']}", {"role": "admin"})
+    frank = invite_and_activate(superadmin, outbox, "frank@vault.example.com")
+    grace = invite_and_activate(superadmin, outbox, "grace@vault.example.com")
+    r = superadmin.patch(f"/api/users/{frank.user['id']}", {"role": "admin"})
     assert r.status_code == 400 and r.json()["error"] == "email_code"
 
-    code = email_code(superadmin, outbox, "admin_role", target_user_id=luca.user["id"])
-    # Asked for Luca: does not promote Sara.
-    assert superadmin.patch(f"/api/users/{sara.user['id']}", {"role": "admin", "email_code": code}).status_code == 400
-    r = superadmin.patch(f"/api/users/{luca.user['id']}", {"role": "admin", "email_code": code})
+    code = email_code(superadmin, outbox, "admin_role", target_user_id=frank.user["id"])
+    # Asked for Frank: does not promote Grace.
+    assert superadmin.patch(f"/api/users/{grace.user['id']}", {"role": "admin", "email_code": code}).status_code == 400
+    r = superadmin.patch(f"/api/users/{frank.user['id']}", {"role": "admin", "email_code": code})
     assert r.status_code == 200 and r.json()["role"] == "admin"
     # Demoting needs no code.
-    assert superadmin.patch(f"/api/users/{luca.user['id']}", {"role": "technician"}).status_code == 200
+    assert superadmin.patch(f"/api/users/{frank.user['id']}", {"role": "technician"}).status_code == 200
 
 
 def test_inviting_an_admin_needs_a_code_a_user_does_not(superadmin, outbox):

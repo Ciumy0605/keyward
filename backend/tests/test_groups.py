@@ -4,71 +4,71 @@ from .conftest import invite_and_activate
 
 
 def test_group_share_and_member_access(superadmin, outbox):
-    enzo = invite_and_activate(superadmin, outbox, "enzo@vault.example.com")
+    heidi = invite_and_activate(superadmin, outbox, "heidi@vault.example.com")
 
     group = superadmin.create_group("Team Rete")
-    superadmin.add_group_member(group["id"], enzo)
+    superadmin.add_group_member(group["id"], heidi)
 
     item = superadmin.create_item("credential", {"title": "Switch", "password": "pw"})
     superadmin.share_with_group(item, group["id"], "write")
 
-    enzo_view = enzo.find_item(item["id"])
-    assert enzo_view is not None
-    assert enzo_view["permission"] == "write"
-    assert enzo_view["wrapped_key"] is None  # access is via the group chain
-    assert enzo.decrypt_meta(enzo_view)["title"] == "Switch"
+    heidi_view = heidi.find_item(item["id"])
+    assert heidi_view is not None
+    assert heidi_view["permission"] == "write"
+    assert heidi_view["wrapped_key"] is None  # access is via the group chain
+    assert heidi.decrypt_meta(heidi_view)["title"] == "Switch"
 
 
 def test_member_removal_rotates_group_key(superadmin, outbox):
-    enzo = invite_and_activate(superadmin, outbox, "enzo2@vault.example.com")
+    heidi = invite_and_activate(superadmin, outbox, "heidi2@vault.example.com")
 
     group = superadmin.create_group("Team Server")
-    superadmin.add_group_member(group["id"], enzo)
+    superadmin.add_group_member(group["id"], heidi)
     item = superadmin.create_item("credential", {"title": "ESXi", "password": "pw"})
     superadmin.share_with_group(item, group["id"], "read")
-    assert enzo.decrypt_meta(enzo.find_item(item["id"]))["title"] == "ESXi"
+    assert heidi.decrypt_meta(heidi.find_item(item["id"]))["title"] == "ESXi"
 
     old_public_key = group["public_key"]
-    result = superadmin.remove_group_members_with_rotation(group["id"], [enzo.user["id"]])
+    result = superadmin.remove_group_members_with_rotation(group["id"], [heidi.user["id"]])
 
     # Real rotation: new keypair, bumped version, re-wrapped item keys.
     assert result["key_version"] == 2
     assert result["public_key"] != old_public_key
-    assert all(m["user_id"] != enzo.user["id"] for m in result["members"])
+    assert all(m["user_id"] != heidi.user["id"] for m in result["members"])
 
-    # Enzo has lost all access (server-side and crypto-side).
-    enzo.group_private_cache.clear()
-    enzo.item_key_cache.clear()
-    assert enzo.find_item(item["id"]) is None
-    assert enzo.get(f"/api/vault/items/{item['id']}/content").status_code == 403
+    # Heidi has lost all access (server-side and crypto-side).
+    heidi.group_private_cache.clear()
+    heidi.item_key_cache.clear()
+    assert heidi.find_item(item["id"]) is None
+    assert heidi.get(f"/api/vault/items/{item['id']}/content").status_code == 403
 
 
 def test_removing_active_member_requires_rotation_payload(superadmin, outbox):
-    enzo = invite_and_activate(superadmin, outbox, "enzo3@vault.example.com")
+    heidi = invite_and_activate(superadmin, outbox, "enzo3@vault.example.com")
     group = superadmin.create_group("Team Backup")
-    superadmin.add_group_member(group["id"], enzo)
+    superadmin.add_group_member(group["id"], heidi)
 
-    resp = superadmin.post(f"/api/groups/{group['id']}/members/{enzo.user['id']}/remove", None)
+    resp = superadmin.post(f"/api/groups/{group['id']}/members/{heidi.user['id']}/remove", None)
     assert resp.status_code == 400  # no silent DB-only removal
 
 
 def test_pending_group_membership_fulfilled_after_enroll(superadmin, outbox):
-    febe = invite_and_activate(superadmin, outbox, "febe4@vault.example.com", enroll=False)
+    judy = invite_and_activate(superadmin, outbox, "judy4@vault.example.com", enroll=False)
 
     group = superadmin.create_group("Team WiFi")
-    superadmin.add_group_member(group["id"], febe)  # pending: febe has no keys yet
+    superadmin.add_group_member(group["id"], judy)  # pending: judy has no keys yet
     item = superadmin.create_item("credential", {"title": "AP", "password": "pw"})
     superadmin.share_with_group(item, group["id"], "read")
 
     # Pending member has no access, not even server-side.
-    febe.enroll()
-    assert febe.find_item(item["id"]) is None
+    judy.enroll()
+    assert judy.find_item(item["id"]) is None
 
     # The admin's client fulfills the group membership.
     assert superadmin.fulfill_pending() >= 1
-    view = febe.find_item(item["id"])
+    view = judy.find_item(item["id"])
     assert view is not None
-    assert febe.decrypt_meta(view)["title"] == "AP"
+    assert judy.decrypt_meta(view)["title"] == "AP"
 
 
 def test_technician_cannot_manage_groups(superadmin, outbox):

@@ -10,8 +10,8 @@ proves nothing about what the application does.
     .venv/Scripts/python.exe tools/test_email.py you@example.com # send a test
 
 Configuration comes from the environment and from backend/.env, exactly as the
-app reads it. To test the PRODUCTION setup, export the same values the App
-Service has (never copy secrets into a file that git can see).
+app reads it. To test the production setup, export the same values the server
+uses (never copy secrets into a file that git can see).
 
 No database is touched and no secret is printed.
 """
@@ -38,41 +38,35 @@ def _mask(value: str) -> str:
 
 
 def diagnose() -> bool:
-    """Print what the app would do with this configuration. True if Graph."""
+    """Print what the app would do with this configuration. True if it can send."""
     s = get_settings()
-    graph = emailer._graph_configured()
+    transport = s.email_transport.strip().lower()
 
     print("=" * 62)
     print("CONFIGURAZIONE EMAIL")
     print("=" * 62)
     print(f"  environment      : {s.environment}")
-    print()
-    print("  Microsoft Graph (unico trasporto)")
-    print(f"    GRAPH_TENANT_ID    : {_mask(s.graph_tenant_id)}")
-    print(f"    GRAPH_CLIENT_ID    : {_mask(s.graph_client_id)}")
-    print(f"    GRAPH_CLIENT_SECRET: {_mask(s.graph_client_secret)}")
-    print(f"    MAIL_SENDER        : {s.mail_sender or 'MANCANTE'}")
+    print(f"  EMAIL_TRANSPORT  : {transport}")
+    print(f"  MAIL_SENDER      : {s.mail_sender or 'MANCANTE'}")
+    if transport == "graph":
+        print(f"    GRAPH_TENANT_ID    : {_mask(s.graph_tenant_id)}")
+        print(f"    GRAPH_CLIENT_ID    : {_mask(s.graph_client_id)}")
+        print(f"    GRAPH_CLIENT_SECRET: {_mask(s.graph_client_secret)}")
+    elif transport == "smtp":
+        print(f"    SMTP_HOST          : {s.smtp_host or 'MANCANTE'}:{s.smtp_port} ({s.smtp_security})")
+        print(f"    SMTP_USERNAME      : {s.smtp_username or '(nessuno)'}")
+        print(f"    SMTP_PASSWORD      : {_mask(s.smtp_password)}")
     print()
 
-    if graph:
-        print(f"  ==> TRASPORTO ATTIVO: Microsoft Graph, mittente {s.mail_sender}")
-        return True
-
-    missing = [
-        name
-        for name, value in (
-            ("GRAPH_TENANT_ID", s.graph_tenant_id),
-            ("GRAPH_CLIENT_ID", s.graph_client_id),
-            ("GRAPH_CLIENT_SECRET", s.graph_client_secret),
-            ("MAIL_SENDER", s.mail_sender),
-        )
-        if not value
-    ]
-    print("  ==> NESSUN INVIO POSSIBILE: manca " + ", ".join(missing) + ".")
-    print("      Graph è l'unico trasporto: senza queste variabili l'app non")
-    print("      manda niente e lo dice con un errore. Non esiste più un")
-    print("      ripiego SMTP che parta da un'altra casella al posto suo.")
-    return False
+    missing = emailer._missing_settings()
+    if missing:
+        print("  ==> NESSUN INVIO POSSIBILE: manca " + ", ".join(missing) + ".")
+        return False
+    if transport == "console":
+        print("  ==> console: le email finiscono nel log, nessun invio reale.")
+    else:
+        print(f"  ==> TRASPORTO ATTIVO: {transport}, mittente {s.mail_sender}")
+    return True
 
 
 def _token_claims(token: str) -> dict:
@@ -147,7 +141,8 @@ def explain_send_error(exc: Exception) -> None:
 
 
 def main() -> int:
-    is_graph = diagnose()
+    can_send = diagnose()
+    is_graph = can_send and get_settings().email_transport.strip().lower() == "graph"
     to = sys.argv[1] if len(sys.argv) > 1 else ""
 
     if is_graph and not check_graph_token():

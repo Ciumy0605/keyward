@@ -290,7 +290,7 @@ def test_il_superadmin_puo_resettare_se_stesso(superadmin, outbox):
     assert resp.status_code == 200
 
 
-# --- AppScan DAST 2026-10-01 -------------------------------------------------
+# --- Rilievi di una scansione dinamica (DAST) ----------------------------------
 
 def test_errore_di_validazione_non_rimanda_indietro_i_valori(db_reset):
     """Il 422 di default di FastAPI ricopiava ogni valore rifiutato in `input`:
