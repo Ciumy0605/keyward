@@ -116,7 +116,7 @@ async function importGeneric(
   if (!isKnownType(name)) append(`• ${name}: tipo sconosciuto (.${extOf(name)}), allegato.`);
   await createItem(
     "file",
-    { title: name, filename: name, mime: "application/octet-stream", size: bytes.length },
+    { title: name, filename: name, mime: guessMime(name), size: bytes.length },
     parent,
     bytes
   );
