@@ -22,6 +22,12 @@ Non sono vulnerabilità di KeyWard: un'installazione con `EMAIL_TRANSPORT=consol
 (scrive link e codici nel log, per scelta), un certificato autofirmato usato
 in produzione, o un server già compromesso a livello di sistema operativo.
 
+## Verifiche fatte
+
+Il codice è stato sottoposto ad analisi statica, dinamica e delle dipendenze con HCL AppScan, e i
+rilievi sono stati corretti. Non sostituisce un test di penetrazione indipendente, che non è stato
+fatto.
+
 ## Versioni supportate
 
 Solo l'ultima versione su `main`.
