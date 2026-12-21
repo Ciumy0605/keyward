@@ -40,7 +40,8 @@ function Clean([string]$value, [int]$maxLen = 256) {
 
 $raw = Clean $Url 2048
 if ($raw -notmatch '^(?i)rdp://') { Fail "Non e' un link RDP:`n$raw" }
-$body = $raw.Substring(6)
+# Windows aggiunge una / in fondo all'URL prima di passarlo all'handler.
+$body = $raw.Substring(6).TrimEnd('/')
 if ([string]::IsNullOrWhiteSpace($body)) { Fail 'Link RDP vuoto.' }
 
 $hostName = ''
