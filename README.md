@@ -7,7 +7,7 @@
 **La cassaforte condivisa del team: credenziali, note e documenti.**
 Il server custodisce, non legge.
 
-[Prova in 5 minuti](#prova-in-5-minuti) · [Crittografia](CRITTOGRAFIA.md) · [Sicurezza](SECURITY.md) · Pubblico dominio ([Unlicense](LICENSE))
+[Prova in 5 minuti](#prova-in-5-minuti) · [Crittografia](CRITTOGRAFIA.md) · [Sicurezza](SECURITY.md) · Licenza [MIT](LICENSE)
 
 </div>
 
@@ -18,7 +18,7 @@ riceve solo testo cifrato: un dump completo del database non restituisce nemmeno
 
 Un solo team (staff interno), due ruoli — `admin` e `technician` — più un super-admin fisso.
 Nello spirito di Passbolt, con note più ricche e una UX mobile che non fa rimpiangere il desktop.
-Self-hosted, gratuito, di pubblico dominio: chiunque può usarlo, modificarlo e redistribuirlo. L'interfaccia è in italiano.
+Self-hosted e gratuito, licenza MIT: chiunque può usarlo, modificarlo e redistribuirlo, mantenendo l'avviso di copyright. L'interfaccia è in italiano.
 
 > *English: KeyWard is a self-hosted, end-to-end encrypted password manager for teams
 > (FastAPI + React + a Chromium extension). The UI is in Italian. Quick start below:
@@ -243,4 +243,4 @@ tools/             gestore del protocollo rdp:// per Windows
 > (`vault_items`), rotte (`/api/vault/…`) e chiavi `localStorage` conservano il vecchio prefisso:
 > sono identificatori tecnici, non il marchio.
 
-Vulnerabilità: vedi [SECURITY.md](SECURITY.md). Licenza: pubblico dominio ([Unlicense](LICENSE)).
+Vulnerabilità: vedi [SECURITY.md](SECURITY.md). Licenza: [MIT](LICENSE), © 2026 Ciumy0605.
