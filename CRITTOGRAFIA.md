@@ -465,8 +465,11 @@ da funzioni non crittografiche.
 **Cosa ferma questo sistema:** il furto del database, un amministratore infedele, un fornitore cloud
 curioso, un intercettatore sulla rete. Tutti costoro ottengono byte opachi.
 
-**Cosa non ferma:** un computer compromesso mentre il vault è sbloccato; una password debole o
-riutilizzata altrove; un archivio esportato e dimenticato in una cartella; una persona che aveva
+**Cosa non ferma:** chi prende il controllo del server mentre è in funzione, perché è il server
+a consegnare al browser il codice della pagina: una versione modificata potrebbe catturare la
+password al login successivo (è il limite di ogni gestore di password usato via web, e si
+contiene con aggiornamenti, accessi al server ristretti e registri tenuti altrove); un computer
+compromesso mentre il vault è sbloccato; una password debole o riutilizzata altrove; un archivio esportato e dimenticato in una cartella; una persona che aveva
 legittimamente accesso e ha copiato ciò che vedeva.
 
 Il perimetro finisce dove finisce il controllo della crittografia — e comincia quello delle

@@ -12,8 +12,8 @@ jobs:
   frontend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
           cache: npm
@@ -26,7 +26,7 @@ jobs:
   extension:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: for f in browser-extension/*.js; do node --check "$f"; done
 
   backend:
@@ -34,7 +34,7 @@ jobs:
     env:
       SA_PASSWORD: Ci-Passw0rd-${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       # Same image as production (ODBC driver included), plus the test tools.
       - run: docker build -f deploy/onprem/backend.Dockerfile -t keyward-backend backend
       - name: Start SQL Server

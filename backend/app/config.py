@@ -7,7 +7,7 @@ is required. There is no SQLite fallback anywhere — the app refuses to
 start rather than degrade to a different engine.
 """
 from functools import lru_cache
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlparse
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -199,6 +199,12 @@ class Settings(BaseSettings):
             problems.append("PUBLIC_URL must be the https address users open (it goes into every emailed link)")
         if self.session_secret == "dev-only-secret-change-me":
             problems.append("SESSION_SECRET still has its development default")
+        # console writes reset links and verification codes into the log: fine
+        # for a trial on this machine, an account-takeover path anywhere else.
+        if self.email_transport.strip().lower() == "console" and urlparse(self.public_url).hostname not in (
+            "localhost", "127.0.0.1", "::1",
+        ):
+            problems.append("EMAIL_TRANSPORT=console is only allowed with a localhost PUBLIC_URL (use smtp or graph)")
         if problems:
             raise RuntimeError("FATAL production misconfiguration: " + "; ".join(problems))
 

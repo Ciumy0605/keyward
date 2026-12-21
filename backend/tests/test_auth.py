@@ -278,3 +278,11 @@ def test_emails_link_to_the_published_address(superadmin, outbox, monkeypatch):
     monkeypatch.setattr(settings, "public_url", "")
     with pytest.raises(RuntimeError, match="PUBLIC_URL"):
         settings.validate_production()
+
+    # The console transport (mail in the log) is refused off localhost.
+    monkeypatch.setattr(settings, "email_transport", "console")
+    monkeypatch.setattr(settings, "public_url", "https://localhost:8443")
+    settings.validate_production()
+    monkeypatch.setattr(settings, "public_url", "https://vault.example.org")
+    with pytest.raises(RuntimeError, match="EMAIL_TRANSPORT=console"):
+        settings.validate_production()
