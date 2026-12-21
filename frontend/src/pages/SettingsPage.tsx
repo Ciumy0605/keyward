@@ -230,7 +230,7 @@ export default function SettingsPage() {
 
       <div className="pt-6 text-center">
         <Link to="/privacy" className="text-[11px] text-slate-300 hover:text-slate-500 dark:text-slate-600 dark:hover:text-slate-400">
-          Privacy &amp; conformità
+          Privacy
         </Link>
       </div>
 

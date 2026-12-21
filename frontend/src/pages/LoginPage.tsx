@@ -196,7 +196,7 @@ export default function LoginPage() {
         to="/privacy"
         className="fixed bottom-2 right-3 text-[10px] text-slate-400 hover:text-slate-500 dark:text-slate-600 dark:hover:text-slate-400"
       >
-        Privacy &amp; conformità
+        Privacy
       </Link>
     </div>
   );

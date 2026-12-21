@@ -178,7 +178,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             to="/privacy"
             className={`block px-3 pt-1 text-[10px] text-slate-300 hover:text-slate-500 dark:text-slate-600 dark:hover:text-slate-400 ${labelClass()}`}
           >
-            Privacy &amp; conformità
+            Privacy
           </Link>
         </div>
         </div>
